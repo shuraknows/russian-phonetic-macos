@@ -127,4 +127,4 @@ cd russian-phonetic-macos
 
 ## Благодарности
 
-Репозиторий основан на [aik099/custom.keylayout](https://github.com/aik099/custom.keylayout). Раскладка сделана в [Ukelele](https://software.sil.org/ukelele/).
+Проект основан на репозитории [aik099/custom.keylayout](https://github.com/aik099/custom.keylayout).
