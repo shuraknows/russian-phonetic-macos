@@ -922,11 +922,15 @@
             <when state="none" output="а"/>
             <when state="jo" output="я"/>
             <when state="yo" output="я"/>
+            <when state="JO" output="Я"/>
+            <when state="YO" output="Я"/>
         </action>
         <action id="е">
             <when state="none" output="е"/>
             <when state="jo" output="э"/>
             <when state="yo" output="э"/>
+            <when state="JO" output="Э"/>
+            <when state="YO" output="Э"/>
         </action>
         <action id="з">
             <when state="none" next="zh"/>
@@ -934,11 +938,14 @@
         <action id="й">
             <when state="jo" output="й"/>
             <when state="none" next="jo"/>
+            <when state="JO" output="Й"/>
         </action>
         <action id="о">
             <when state="none" output="о"/>
             <when state="jo" output="ё"/>
             <when state="yo" output="ё"/>
+            <when state="JO" output="Ё"/>
+            <when state="YO" output="Ё"/>
         </action>
         <action id="с">
             <when state="none" next="sh"/>
@@ -947,10 +954,13 @@
             <when state="none" output="у"/>
             <when state="jo" output="ю"/>
             <when state="yo" output="ю"/>
+            <when state="JO" output="Ю"/>
+            <when state="YO" output="Ю"/>
         </action>
         <action id="х">
             <when state="none" output="х"/>
             <when state="sh" output="щ"/>
+            <when state="SH" output="Щ"/>
         </action>
         <action id="ц">
             <when state="none" next="ch"/>
@@ -961,10 +971,15 @@
             <when state="sh" next="shh"/>
             <when state="shh" output="сх"/>
             <when state="zh" output="ж"/>
+            <when state="CH" output="Ч"/>
+            <when state="ZH" output="Ж"/>
+            <when state="Shh" output="Сх"/>
+            <when state="SH" next="Shh"/>
         </action>
         <action id="ы">
             <when state="yo" output="ы"/>
             <when state="none" next="yo"/>
+            <when state="YO" output="Ы"/>
         </action>
     </actions>
     <terminators>
@@ -980,5 +995,6 @@
         <when state="zh" output="з"/>
         <when state="shh" output="ш"/>
         <when state="SHH" output="Ш"/>
+        <when state="Shh" output="Ш"/>
     </terminators>
 </keyboard>
