@@ -1,34 +1,132 @@
-# My custom `.keylayout` files
+# Cyrillic — транслит-раскладка для macOS
 
-This repository contains customized "Russian - Phonetic" keyboard layout in `.keylayout` format, for use on Mac OS X. Layout was modified to allow entering Cyrillic symbols like it's done in [LetterZu](http://www.letterzu.com/) application for MS Windows.
+Раскладка для тех, кто печатает по-русски на латинской клавиатуре: нажимаете `privet` — получаете «привет», `zh` превращается в «ж», `sh` — в «ш», `ja` — в «я».
 
-Here are some example of input transformations that are made (entered symbols -> displayed symbols):
-* "zh" -> "ж"
-* "sh" -> "ш"
-* "sx" -> "щ"
-* "ch" -> "ч"
-* etc.
+Это обычная раскладка macOS, а не программа: она работает без фоновых процессов и переключается в меню ввода, как и все остальные. За основу взята системная «Russian - Phonetic», а сочетания букв сделаны как в программе [LetterZu](http://www.letterzu.com/) для Windows.
 
-Use the [Ukelele.app](https://software.sil.org/ukelele/) app to modify the provided keyboard layout to suite your needs.
+## Установка
 
-## How to install a new keyboard layout
+Скачайте репозиторий и запустите скрипт:
 
-1. copy the `.keylayout` and `.icns` files to any folder of these depending on the purpose:
-   * for all users: the `/Library/Keyboard Layouts`;
-   * for current user only: the `~/Library/Keyboard Layouts` folder;
-2. log out and log in again or reboot
-3. enable the new "Russian - LetterZu" keyboard layout:
-   1. go to the `Keyboard` section within the `System Settings` app
-   2. scroll to the `Text Input` subsection
-   3. click the `Edit..` button of the `Input Sources` setting to add/delete the input sources
-   4. click the `+` icon in the bottom left corner
-   5. choose the `Others` category on the left
-   6. choose the `Russian - LetterZu` keyboard layout on the right
-   7. click the `Add` button to add new keyboard layout
-   8. click the `Done` button to close the `Input Sources` popup
+```bash
+git clone https://github.com/shuraknows/custom.keylayout.git
+cd custom.keylayout
+./install.sh
+```
 
-Mac OS X has supported `.keylayout` files since version 10.2 (Jaguar).
+Скрипт скопирует раскладку в `~/Library/Keyboard Layouts` и откроет настройки клавиатуры. Там её нужно один раз добавить в меню самому, программам macOS этого не разрешает:
 
-## Credits
+1. В разделе **Text Input** у пункта **Input Sources** нажмите **Edit…**
+2. Нажмите **+** внизу слева.
+3. Выберите слева **Russian** (или **Others**), справа — **Cyrillic**.
+4. Нажмите **Add**, затем **Done**.
 
-Created using [Ukelele.app](https://software.sil.org/ukelele/).
+Если «Cyrillic» в списке нет, выйдите из системы и войдите снова.
+
+**Обновить:** скачайте новую версию (`git pull`) и ещё раз запустите `./install.sh`. Открытые программы могут помнить старую версию: переключитесь на другую раскладку и обратно, а если не помогло, перезапустите программу или выйдите из системы и войдите снова.
+
+**Удалить:** `./install.sh --uninstall`
+
+<details>
+<summary>Установка вручную, без скрипта</summary>
+
+1. Скопируйте папку `Cyrillic.bundle`:
+   - только для себя — в `~/Library/Keyboard Layouts`;
+   - для всех пользователей — в `/Library/Keyboard Layouts`.
+2. Выйдите из системы и войдите снова.
+3. Добавьте раскладку в настройках, как описано выше.
+
+</details>
+
+## Все буквы
+
+Клавиши названы по американской раскладке (ABC).
+
+| Буква | Клавиши | Другие способы |
+|:-----:|:--------|:---------------|
+| А а | `a` | |
+| Б б | `b` | |
+| В в | `v` | `w` |
+| Г г | `g` | |
+| Д д | `d` | |
+| Е е | `e` | |
+| Ё ё | `jo` | `yo`, `⌥E` |
+| Ж ж | `zh` | `]` |
+| З з | `z` | |
+| И и | `i` | |
+| Й й | `j` | |
+| К к | `k` | `q` |
+| Л л | `l` | |
+| М м | `m` | |
+| Н н | `n` | |
+| О о | `o` | |
+| П п | `p` | |
+| Р р | `r` | |
+| С с | `s` | |
+| Т т | `t` | |
+| У у | `u` | |
+| Ф ф | `f` | |
+| Х х | `h` | `x` |
+| Ц ц | `c` | |
+| Ч ч | `ch` | |
+| Ш ш | `sh` | |
+| Щ щ | `sx` | `⌥W` |
+| Ъ ъ | `` ` `` | |
+| Ы ы | `y` | |
+| Ь ь | `'` | |
+| Э э | `je` | `ye`, `\` |
+| Ю ю | `ju` | `yu`, `[` |
+| Я я | `ja` | `ya` |
+
+### Что полезно знать
+
+- **Заглавные из двух букв.** Держите Shift на обеих: `ZH` → «Ж». Если отпустить его после первой, `Zh` даст «Зх».
+- **Буква ждёт продолжения.** После `z`, `s`, `c`, `j`, `y` и `sh` раскладка ждёт следующую клавишу, чтобы понять, одна это буква или сочетание. Любая другая буква, пробел или знак препинания её завершает: `st` → «ст».
+
+### Если сочетание не нужно
+
+Иногда две буквы подряд должны остаться двумя буквами:
+
+| Нужно | Клавиши | Пример |
+|:-----:|:--------|:-------|
+| й перед гласной | `jj` | `rajjon` → район |
+| ы перед гласной | `yy` | `novyye` → новые, `vyyuchit'` → выучить |
+| сх | `shh` | `shhema` → схема, `proishhodit` → происходит |
+| шх | `shx` | `shxuna` → шхуна |
+
+С одной заглавной «сх» получается само: `Shema` → Схема, потому что Shift отпущен после первой буквы. Целиком заглавными — `SHHEMA` → СХЕМА.
+
+В остальных случаях поставьте между буквами пробел и сотрите его.
+
+## Буквы других языков и знаки
+
+Набираются с Option (`⌥`), заглавные — с `⌥⇧`.
+
+| Буква | Клавиши | | Буква | Клавиши |
+|:-----:|:--------|-|:-----:|:--------|
+| Ґ ґ | `⌥H` | | Љ љ | `⌥L` |
+| Є є | `⌥\` | | Њ њ | `⌥N` |
+| І і | `⌥I` | | Ћ ћ | `⌥T` |
+| Ї ї | `⌥A` | | Ђ ђ | `⌥D` |
+| Ў ў | `⌥U` | | Џ џ | `⌥Z` |
+| Ј ј | `⌥J` | | Ѓ ѓ | `⌥G` |
+| Ѕ ѕ | `⌥S` | | Ќ ќ | `⌥K` |
+
+| Знак | Клавиши |
+|:----:|:--------|
+| « | `⌥O` |
+| » | `⌥P` |
+| „ | `⌥;` |
+| “ | `⌥[` |
+| – | `⌥-` |
+| — | `⌥⇧-` |
+| № | `⌥B` |
+| … | `⌥⇧.` |
+
+## Как изменить раскладку
+
+Откройте `Cyrillic.bundle` в бесплатной программе [Ukelele](https://software.sil.org/ukelele/), внесите правки, сохраните и снова запустите `./install.sh`. После этого перезапустите открытые программы, чтобы они увидели изменения.
+
+## Благодарности
+
+Репозиторий основан на [aik099/custom.keylayout](https://github.com/aik099/custom.keylayout). Раскладка сделана в [Ukelele](https://software.sil.org/ukelele/).

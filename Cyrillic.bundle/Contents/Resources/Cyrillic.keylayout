@@ -2,7 +2,7 @@
 <!DOCTYPE keyboard SYSTEM "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">
 <!-- Fri, 24 Feb 2006 Generated from KCHR: "Russian - Phonetic" -->
 <!--Last edited by Ukelele version 3.4.0.300 on 2019-12-23 at 10:21 (EET)-->
-<keyboard group="126" id="-8262" name="Russian - LetterZu" maxout="1">
+<keyboard group="126" id="-8262" name="Cyrillic" maxout="1">
     <layouts>
         <layout first="0" last="0" mapSet="ANSI" modifiers="commonModifiers"/>
     </layouts>
@@ -884,6 +884,7 @@
             <when state="none" next="ZH"/>
         </action>
         <action id="Й">
+            <when state="JO" output="Й"/>
             <when state="none" next="JO"/>
         </action>
         <action id="О">
@@ -897,6 +898,7 @@
         <action id="У">
             <when state="none" output="У"/>
             <when state="JO" output="Ю"/>
+            <when state="YO" output="Ю"/>
         </action>
         <action id="Х">
             <when state="none" output="Х"/>
@@ -908,10 +910,12 @@
         <action id="Ч">
             <when state="none" output="Х"/>
             <when state="CH" output="Ч"/>
-            <when state="SH" output="Ш"/>
+            <when state="SH" next="SHH"/>
+            <when state="SHH" output="СХ"/>
             <when state="ZH" output="Ж"/>
         </action>
         <action id="Ы">
+            <when state="YO" output="Ы"/>
             <when state="none" next="YO"/>
         </action>
         <action id="а">
@@ -928,6 +932,7 @@
             <when state="none" next="zh"/>
         </action>
         <action id="й">
+            <when state="jo" output="й"/>
             <when state="none" next="jo"/>
         </action>
         <action id="о">
@@ -941,6 +946,7 @@
         <action id="у">
             <when state="none" output="у"/>
             <when state="jo" output="ю"/>
+            <when state="yo" output="ю"/>
         </action>
         <action id="х">
             <when state="none" output="х"/>
@@ -952,10 +958,12 @@
         <action id="ч">
             <when state="none" output="х"/>
             <when state="ch" output="ч"/>
-            <when state="sh" output="ш"/>
+            <when state="sh" next="shh"/>
+            <when state="shh" output="сх"/>
             <when state="zh" output="ж"/>
         </action>
         <action id="ы">
+            <when state="yo" output="ы"/>
             <when state="none" next="yo"/>
         </action>
     </actions>
@@ -970,5 +978,7 @@
         <when state="sh" output="с"/>
         <when state="yo" output="ы"/>
         <when state="zh" output="з"/>
+        <when state="shh" output="ш"/>
+        <when state="SHH" output="Ш"/>
     </terminators>
 </keyboard>
