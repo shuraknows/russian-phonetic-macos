@@ -1,0 +1,71 @@
+#!/usr/bin/env swift
+// Takes the Cyrillic layout out of the input menu, or helps to put it back.
+//   ./cyrillic         in the menu: removed; not there: Keyboard settings open
+//   ./cyrillic status  on or off
+// macOS lets a program remove a layout that is not its own, but only the user can add one.
+import Carbon
+import Foundation
+
+let cyrillic = "org.sil.ukelele.keyboardlayout.cyrillic.cyrillic"
+let bundle = "Library/Keyboard Layouts/Cyrillic.bundle"
+
+func fail(_ message: String) -> Never {
+    FileHandle.standardError.write((message + "\n").data(using: .utf8)!)
+    exit(1)
+}
+
+func inMenu() -> TISInputSource? {
+    let filter = [kTISPropertyInputSourceID as String: cyrillic] as CFDictionary
+    let found = TISCreateInputSourceList(filter, false)?.takeRetainedValue() as? [TISInputSource]
+    return found?.first
+}
+
+@discardableResult
+func run(_ program: String, _ arguments: [String]) -> String {
+    let process = Process()
+    let output = Pipe()
+    process.executableURL = URL(fileURLWithPath: program)
+    process.arguments = arguments
+    process.standardOutput = output
+    guard (try? process.run()) != nil else { return "" }
+    let text = String(decoding: output.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+    process.waitUntilExit()
+    return text.trimmingCharacters(in: .whitespacesAndNewlines)
+}
+
+func remove(_ layout: TISInputSource) {
+    if let latin = TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue() {
+        TISSelectInputSource(latin)
+    }
+    TISDisableInputSource(layout)
+    // This process sees its own change even when macOS refused to save it: a new one tells the truth
+    for _ in 0..<5 {
+        if run(CommandLine.arguments[0], ["status"]) == "off" {
+            print("Cyrillic is out of the input menu")
+            return
+        }
+        usleep(200_000)
+    }
+    fail("macOS did not take Cyrillic out of the input menu.")
+}
+
+func add() {
+    let places = [FileManager.default.homeDirectoryForCurrentUser.path, ""]
+    guard places.contains(where: { FileManager.default.fileExists(atPath: "\($0)/\(bundle)") }) else {
+        fail("Cyrillic is not installed: run ./install.sh first.")
+    }
+    print("""
+    Cyrillic is not in the input menu. Add it in the settings that open now:
+      Text Input > Input Sources > Edit... > + > Russian (or Others) > Cyrillic > Add
+    """)
+    run("/usr/bin/open", ["x-apple.systempreferences:com.apple.Keyboard-Settings.extension"])
+}
+
+switch Array(CommandLine.arguments.dropFirst()) {
+case []:
+    if let layout = inMenu() { remove(layout) } else { add() }
+case ["status"]:
+    print(inMenu() == nil ? "off" : "on")
+default:
+    fail("Usage: cyrillic [status]")
+}
